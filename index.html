@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kanhaiya — Frontend Developer & Future Full Stack Developer. Clean, modern, and responsive web experiences built with HTML, CSS, JavaScript, PHP, and MySQL."
+    />
+    <title>Kanhaiya — Frontend Developer</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Subtle Custom Cursor (Desktop fine-pointer only) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="Kanhaiya Home">
+          Kanhaiya<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#journey" class="nav-link">Journey</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-sm btn-primary nav-cta"
+            >Let's Talk</a
+          >
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="container mobile-menu-inner">
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#skills" class="mobile-link">Skills</a>
+          <a href="#projects" class="mobile-link">Projects</a>
+          <a href="#journey" class="mobile-link">Journey</a>
+          <a href="#contact" class="mobile-link">Contact</a>
+          <a href="#contact" class="btn btn-primary mobile-cta">Let's Talk</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="availability-badge reveal-hero" style="--delay: 0ms">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for freelance &amp; junior roles</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="line-wrap"
+                ><span class="line-reveal" style="--delay: 90ms"
+                  >Hey, I'm Kanhaiya.</span
+                ></span
+              >
+            </h1>
+
+            <p class="hero-subtitle reveal-hero" style="--delay: 180ms">
+              Frontend Developer &amp; Future Full Stack Developer.
+            </p>
+
+            <p class="hero-intro reveal-hero" style="--delay: 260ms">
+              I enjoy turning ideas into clean, responsive, and fast websites.
+              Focused on thoughtful interfaces, readable code, and steadily
+              building my full-stack craft.
+            </p>
+
+            <div class="hero-buttons reveal-hero" style="--delay: 340ms">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Work</span>
+                <svg
+                  class="btn-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+            </div>
+          </div>
+
+          <!-- Creative Developer Visual / Profile Card -->
+          <div class="hero-visual reveal-hero" style="--delay: 220ms">
+            <div class="profile-card">
+              <div class="profile-card-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="file-name">kanhaiya.config.js</span>
+              </div>
+
+              <div class="profile-card-body">
+                <div class="avatar-row">
+                  <div class="monogram-avatar" aria-hidden="true">
+                    <span>K</span>
+                  </div>
+                  <div class="avatar-meta">
+                    <span class="avatar-name">Kanhaiya</span>
+                    <span class="avatar-role">Web Developer</span>
+                  </div>
+                  <span class="avatar-tag">2026</span>
+                </div>
+
+                <pre
+                  class="code-snippet"
+                  aria-label="Developer profile summary"
+                ><code><span class="c-muted">const</span> <span class="c-ink">developer</span> = {
+  <span class="c-key">focus</span>: <span class="c-str">"Frontend UI &amp; UX"</span>,
+  <span class="c-key">learning</span>: [<span class="c-str">"PHP"</span>, <span class="c-str">"MySQL"</span>],
+  <span class="c-key">craft</span>: <span class="c-str">"Clean &amp; Responsive"</span>,
+  <span class="c-key">openToWork</span>: <span class="c-bool">true</span>
+};</code></pre>
+
+                <div class="profile-card-footer">
+                  <div class="mini-stat">
+                    <span class="mini-stat-label">Core Stack</span>
+                    <span class="mini-stat-value">HTML · CSS · JS</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-label">Design</span>
+                    <span class="mini-stat-value">CorelDRAW · PS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about section section-alt" id="about">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="section-label">01 / About</span>
+            <h2 class="section-title">
+              A developer who cares about both how it looks and how it works.
+            </h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text reveal-up">
+              <p>
+                I'm a passionate web developer who loves building clean,
+                minimal, and user-friendly websites from scratch. Starting with
+                graphic design tools gave me an appreciation for spacing,
+                typography, and visual balance before I wrote my first line of
+                code.
+              </p>
+              <p>
+                Today, my primary focus is frontend development—crafting
+                responsive layouts and smooth interactions with HTML, CSS,
+                JavaScript, Bootstrap, and jQuery. At the same time, I'm
+                actively learning backend technologies like PHP and MySQL to
+                grow into a well-rounded full-stack developer.
+              </p>
+            </div>
+
+            <div class="about-details reveal-up">
+              <div class="detail-item">
+                <span class="detail-label">Name</span>
+                <span class="detail-value">Kanhaiya</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Current Role</span>
+                <span class="detail-value">Frontend Developer</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Next Goal</span>
+                <span class="detail-value">Full Stack Development</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Interests</span>
+                <span class="detail-value">UI Craft, Clean Code, Web Apps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="skills section" id="skills">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="section-label">02 / Skills</span>
+            <h2 class="section-title">Tools &amp; technologies I work with.</h2>
+            <p class="section-desc">
+              A practical mix of frontend fundamentals, backend foundations, and
+              visual design tools.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <!-- HTML -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+              <div class="skill-info">
+                <h3 class="skill-name">HTML</h3>
+                <span class="skill-meta">Semantic Markup</span>
+              </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">#{}</div>
+              <div class="skill-info">
+                <h3 class="skill-name">CSS</h3>
+                <span class="skill-meta">Grid, Flexbox &amp; UI</span>
+              </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">JS</div>
+              <div class="skill-info">
+                <h3 class="skill-name">JavaScript</h3>
+                <span class="skill-meta">Interactive Logic</span>
+              </div>
+            </div>
+
+            <!-- Bootstrap -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">B</div>
+              <div class="skill-info">
+                <h3 class="skill-name">Bootstrap</h3>
+                <span class="skill-meta">Responsive Components</span>
+              </div>
+            </div>
+
+            <!-- jQuery -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">$()</div>
+              <div class="skill-info">
+                <h3 class="skill-name">jQuery</h3>
+                <span class="skill-meta">DOM &amp; Events</span>
+              </div>
+            </div>
+
+            <!-- PHP -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">PHP</div>
+              <div class="skill-info">
+                <h3 class="skill-name">PHP</h3>
+                <span class="skill-meta">Server-Side Scripting</span>
+              </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">DB</div>
+              <div class="skill-info">
+                <h3 class="skill-name">MySQL</h3>
+                <span class="skill-meta">Relational Databases</span>
+              </div>
+            </div>
+
+            <!-- CorelDRAW -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">CD</div>
+              <div class="skill-info">
+                <h3 class="skill-name">CorelDRAW</h3>
+                <span class="skill-meta">Vector &amp; Print Design</span>
+              </div>
+            </div>
+
+            <!-- Photoshop -->
+            <div class="skill-card reveal-up">
+              <div class="skill-icon" aria-hidden="true">Ai</div>
+              <div class="skill-info">
+                <h3 class="skill-name">Illustrator</h3>
+                <span class="skill-meta">Image &amp; UI Assets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="projects section section-alt" id="projects">
+        <div class="container">
+          <div class="section-header-row reveal-up">
+            <div class="section-header">
+              <span class="section-label">03 / Projects</span>
+              <h2 class="section-title">Selected work &amp; builds.</h2>
+            </div>
+
+            <div
+              class="project-filters"
+              role="group"
+              aria-label="Filter projects"
+            >
+              <button type="button" class="filter-btn active" data-filter="all">
+                All
+              </button>
+              <button type="button" class="filter-btn" data-filter="frontend">
+                Frontend
+              </button>
+              <button type="button" class="filter-btn" data-filter="ui">
+                UI &amp; Utility
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: Netflix Clone -->
+            <article class="project-card reveal-up" data-category="frontend">
+              <div class="project-image-wrap">
+                <img
+                  src="assets/netflix-clone.jpg"
+                  alt="Preview of the Netflix Clone streaming web interface"
+                  class="project-image"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <h3 class="project-title">Salon Website</h3>
+                  <span class="project-year">2025</span>
+                </div>
+                <p class="project-desc">
+                  A modern, mobile-friendly salon website featuring an elegant
+                  hero, priced service cards with direct booking links, a hair
+                  and bridal makeup gallery, and an interactive contact form
+                  with real-time validation.
+                </p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6M11 5V10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-secondary"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: TextFast -->
+            <article class="project-card reveal-up" data-category="ui">
+              <div class="project-image-wrap">
+                <img
+                  src="assets/textfast.jpg"
+                  alt="Preview of the TextFast text utility web app"
+                  class="project-image"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <h3 class="project-title">TextFast</h3>
+                  <span class="project-year">2025</span>
+                </div>
+                <p class="project-desc">
+                  A fast, privacy-first utility for sending text between devices
+                  featuring direct WebRTC transfer, code and QR sharing,
+                  configurable expiry, and one-time links that self-destruct
+                  after delivery.
+                </p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>Next.js TypeScript</li>
+                  <li>WebRTC Socket.IO</li>
+                  <li>Node.js (Fastify)</li>
+                  <li>MySQL & Redis</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6M11 5V10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-secondary"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Restaurant Website -->
+            <article class="project-card reveal-up" data-category="frontend">
+              <div class="project-image-wrap">
+                <img
+                  src="assets/restaurant-website.jpg"
+                  alt="Preview of the Restaurant Website design"
+                  class="project-image"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <h3 class="project-title">Hotel Website</h3>
+                  <span class="project-year">2024</span>
+                </div>
+                <p class="project-desc">
+                  A luxury hotel booking website featuring room availability
+                  search, interactive room detail and reservation modals with
+                  automatic price calculation, localStorage-backed booking
+                  history, and a gallery lightbox.
+                </p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JS</li>
+                  <!-- <li>jQuery</li>
+                  <li>PHP</li> -->
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6M11 5V10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-secondary"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: Personal Projects -->
+            <article class="project-card reveal-up" data-category="ui">
+              <div class="project-image-wrap">
+                <img
+                  src="assets/personal-projects.jpg"
+                  alt="Preview of Personal Projects UI components and experiments"
+                  class="project-image"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <h3 class="project-title">Meetflow Projects</h3>
+                  <span class="project-year">Ongoing</span>
+                </div>
+                <p class="project-desc">
+                  A full-stack video meeting platform with user accounts,
+                  personal meeting links, a pre-join camera preview, and
+                  real-time WebRTC rooms supporting screen sharing, chat,
+                  reactions, and recording.
+                </p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>React</li>
+                  <li>Node.js</li>
+                  <li>WebRTC</li>
+                  <li>Socket.IO</li>
+                  <li>MySQL</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6M11 5V10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-secondary"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience / Learning Timeline Section -->
+      <section class="journey section" id="journey">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="section-label">04 / Learning Journey</span>
+            <h2 class="section-title">How I've grown as a developer.</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item reveal-up">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-date">2023</div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">
+                  Visual Design &amp; Web Foundations
+                </h3>
+                <p class="timeline-desc">
+                  Started with CorelDRAW and Photoshop, learning layout balance,
+                  color, and typography—then transitioned into HTML and CSS to
+                  bring static designs to life in the browser.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal-up">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-date">2024</div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">
+                  Frontend Interactivity &amp; Responsive UI
+                </h3>
+                <p class="timeline-desc">
+                  Mastered responsive layouts with CSS Grid, Flexbox, and
+                  Bootstrap, while building interactive interfaces and
+                  DOM-driven features using JavaScript and jQuery.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal-up">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-date">2025</div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">Real-World Practice Projects</h3>
+                <p class="timeline-desc">
+                  Designed and built projects like Netflix Clone, TextFast, and
+                  a Restaurant Website—focusing on clean component structure,
+                  speed, and mobile usability.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal-up">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-date">2026 — Present</div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">
+                  Expanding into Full Stack Development
+                </h3>
+                <p class="timeline-desc">
+                  Currently deepening my backend skills with PHP and MySQL to
+                  build complete, data-driven web applications from database
+                  schema to polished frontend UI.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact section section-alt" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-info reveal-up">
+            <span class="section-label">05 / Contact</span>
+            <h2 class="section-title">Let's build something clean together.</h2>
+            <p class="contact-desc">
+              Have a project in mind, a freelance opportunity, or just want to
+              connect? Feel free to reach out directly or drop a message using
+              the form.
+            </p>
+
+            <div class="contact-actions">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=kanhaiyakumar69686@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="emailBtn"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 4.5L8 8.5L13.5 4.5M2.5 4.5H13.5V12H2.5V4.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Email Me</span>
+              </a>
+
+              <a
+                href="https://wa.me/918810660750"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 9.16 2.33 10.24 2.9 11.16L2.2 13.8L4.9 13.12C5.81 13.68 6.87 14 8 14Z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="social-links">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="GitHub"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 19C4 20.5 4 16.5 2 16M16 22V18.13C16.0375 17.6532 15.9731 17.1738 15.811 16.7238C15.6489 16.2738 15.3929 15.8634 15.06 15.52C18.2 15.17 21.5 13.98 21.5 8.52C21.4997 7.12383 20.9627 5.7812 20 4.77C20.4559 3.54851 20.4236 2.19835 19.91 1C19.91 1 18.73 0.65 16 2.48C13.708 1.85882 11.292 1.85882 9 2.48C6.27 0.65 5.09 1 5.09 1C4.57638 2.19835 4.54414 3.54851 5 4.77C4.03013 5.7887 3.49252 7.14346 3.5 8.55C3.5 13.97 6.8 15.16 9.94 15.55C9.611 15.89 9.35726 16.2954 9.19531 16.7399C9.03335 17.1844 8.96681 17.6581 9 18.13V22"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Instagram"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="5"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                  />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal-up" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Tell me about your project or idea..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <svg
+                class="btn-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <p
+              class="form-status"
+              id="formStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; 2026 Kanhaiya. Crafted with HTML, CSS &amp; JavaScript.
+        </p>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          Back to top
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
