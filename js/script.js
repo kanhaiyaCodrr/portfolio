@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollReveal();
   initProjectFilter();
+  initMoreProjectsPagination();
   initContactForm();
   initSubtleCursor();
 });
@@ -117,11 +118,11 @@ function initScrollReveal() {
 }
 
 /**
- * Project category filter
+ * Project category filter (Selected work & builds)
  */
 function initProjectFilter() {
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  const projectCards = document.querySelectorAll('#projectsGrid .project-card');
   if (!filterBtns.length || !projectCards.length) return;
 
   filterBtns.forEach((btn) => {
@@ -140,16 +141,230 @@ function initProjectFilter() {
 }
 
 /**
- * Contact form validation & WhatsApp redirect
+ * More Projects — 4-per-page pagination without page reload
  */
-const WHATSAPP_NUMBER = '918810660750'; // Replace with your 10-digit number with country code (no + or spaces)
+const MORE_PROJECTS_DATA = [
+  {
+    title: 'WeatherPulse Dashboard',
+    year: '2025',
+    desc: 'Minimal weather forecast app with city search, 5-day outlook cards, and unit toggle built with OpenWeather API.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'TaskFlow Kanban',
+    year: '2025',
+    desc: 'Lightweight task board supporting drag-and-drop columns, priority tags, and persistent localStorage state.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'FinTrack Expense UI',
+    year: '2025',
+    desc: 'Personal budget tracker with category filters, monthly spending summary, and clean responsive tables.',
+    tech: ['HTML', 'Bootstrap', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'TypeSprint Speed Test',
+    year: '2025',
+    desc: 'Real-time typing speed and accuracy tester with WPM calculation, live error highlighting, and timer modes.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'NotePad Markdown',
+    year: '2024',
+    desc: 'Split-pane markdown editor with instant live preview, copy-to-clipboard, and auto-saved drafts.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'QuizCraft App',
+    year: '2024',
+    desc: 'Interactive timed quiz interface with progress bar, instant answer feedback, and final score breakdown.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'LinkVault Bookmarks',
+    year: '2024',
+    desc: 'Clean bookmark manager for saving developer resources with instant keyword search and tag filtering.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'StudioGrid Landing',
+    year: '2024',
+    desc: 'Editorial architecture studio landing page crafted with CSS Grid, fluid typography, and smooth scroll.',
+    tech: ['HTML', 'CSS', 'jQuery'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'PassGen Vault',
+    year: '2024',
+    desc: 'Client-side password generator with customizable length, symbol rules, and strength meter.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'ColorBox Palette Tool',
+    year: '2024',
+    desc: 'Curated UI color palette generator with one-click HEX copy and WCAG contrast ratio preview.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'InvoiceLite Builder',
+    year: '2024',
+    desc: 'Browser-based freelance invoice generator with live tax calculation and clean print-ready PDF layout.',
+    tech: ['HTML', 'Bootstrap', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+  {
+    title: 'FocusTimer Pomodoro',
+    year: '2024',
+    desc: 'Distraction-free Pomodoro timer with custom work/break intervals, session counter, and audio chime.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://kanhaiyacodrr.github.io/',
+    github: 'https://github.com/kanhaiyaCodrr',
+  },
+];
 
+function initMoreProjectsPagination() {
+  const grid = document.getElementById('moreProjectsGrid');
+  const paginationEl = document.getElementById('moreProjectsPagination');
+  const counterEl = document.getElementById('moreProjectsCounter');
+  if (!grid || !paginationEl) return;
+
+  const perPage = 4;
+  const total = MORE_PROJECTS_DATA.length;
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  let currentPage = 1;
+
+  const createProjectCard = (item, index) => {
+    const article = document.createElement('article');
+    article.className = 'project-card is-visible is-page-enter';
+    article.style.animationDelay = `${index * 60}ms`;
+
+    const techItems = item.tech.map((t) => `<li>${t}</li>`).join('');
+
+    article.innerHTML = `
+      <div class="project-body">
+        <div class="project-top">
+          <h3 class="project-title">${item.title}</h3>
+          <span class="project-year">${item.year}</span>
+        </div>
+        <p class="project-desc">${item.desc}</p>
+        <ul class="tech-list" aria-label="Technologies used">${techItems}</ul>
+        <div class="project-links">
+          <a href="${item.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            <span>Live Demo</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="${item.github}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    `;
+    return article;
+  };
+
+  const renderPagination = () => {
+    paginationEl.innerHTML = '';
+
+    const createBtn = (label, page, { disabled = false, active = false, ariaLabel = '' } = {}) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `page-btn${active ? ' active' : ''}`;
+      btn.textContent = label;
+      btn.disabled = disabled;
+      if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+      if (active) btn.setAttribute('aria-current', 'page');
+      btn.addEventListener('click', () => {
+        if (page === currentPage || disabled) return;
+        currentPage = page;
+        renderPage(true);
+      });
+      return btn;
+    };
+
+    paginationEl.appendChild(
+      createBtn('← Previous', currentPage - 1, {
+        disabled: currentPage === 1,
+        ariaLabel: 'Previous projects page',
+      })
+    );
+
+    for (let p = 1; p <= totalPages; p += 1) {
+      paginationEl.appendChild(
+        createBtn(String(p), p, {
+          active: p === currentPage,
+          ariaLabel: `Projects page ${p}`,
+        })
+      );
+    }
+
+    paginationEl.appendChild(
+      createBtn('Next →', currentPage + 1, {
+        disabled: currentPage === totalPages,
+        ariaLabel: 'Next projects page',
+      })
+    );
+  };
+
+  const renderPage = (scrollIntoView = false) => {
+    const start = (currentPage - 1) * perPage;
+    const end = Math.min(start + perPage, total);
+    const items = MORE_PROJECTS_DATA.slice(start, end);
+
+    grid.innerHTML = '';
+    items.forEach((item, idx) => {
+      grid.appendChild(createProjectCard(item, idx));
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `Showing ${start + 1}–${end} of ${total} projects`;
+    }
+
+    renderPagination();
+
+    if (scrollIntoView) {
+      const section = document.getElementById('more-projects');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  renderPage(false);
+}
+
+/**
+ * Contact form validation & Netlify Forms submission
+ */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   if (!form || !status) return;
 
-  form.addEventListener('submit', (e) => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const name = form.name.value.trim();
@@ -171,14 +386,31 @@ function initContactForm() {
       return;
     }
 
-    const text = `Hi Kanhaiya, new portfolio inquiry!\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    if (submitBtn) submitBtn.disabled = true;
+    status.textContent = 'Sending your message...';
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
+      });
 
-    status.textContent = `Thanks, ${name}! Opening WhatsApp with your message...`;
-    status.classList.add('is-success');
-    form.reset();
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      status.textContent = `Thanks, ${name}! Your message has been sent.`;
+      status.classList.add('is-success');
+      form.reset();
+    } catch {
+      status.textContent =
+        'Could not send message right now. Please try Email Me or WhatsApp.';
+      status.classList.add('is-error');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 

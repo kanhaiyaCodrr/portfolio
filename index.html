@@ -8,6 +8,44 @@
       content="Kanhaiya — Frontend Developer & Future Full Stack Developer. Clean, modern, and responsive web experiences built with HTML, CSS, JavaScript, PHP, and MySQL."
     />
     <title>Kanhaiya — Frontend Developer</title>
+    <link rel="canonical" href="https://codrrr.netlify.app/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Kanhaiya — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend Developer building clean, responsive web experiences with HTML, CSS, JavaScript, React, and full-stack tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codrrr.netlify.app/" />
+    <meta
+      property="og:image"
+      content="https://codrrr.netlify.app/assets/ourtell-website-image.webp"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kanhaiya — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend Developer building clean, responsive web experiences with HTML, CSS, JavaScript, React, and full-stack tools."
+    />
+    <meta
+      name="twitter:image"
+      content="https://codrrr.netlify.app/assets/ourtell-website-image.webp"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kanhaiya",
+        "jobTitle": "Frontend Developer",
+        "url": "https://codrrr.netlify.app/",
+        "sameAs": ["https://github.com/kanhaiyaCodrr"]
+      }
+    </script>
 
     <!-- Google Fonts: Poppins & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,6 +112,7 @@
       <!-- Hero Section -->
       <section class="hero section" id="hero">
         <div class="container hero-grid">
+          <!-- Left: Hero Content -->
           <div class="hero-content">
             <div class="availability-badge reveal-hero" style="--delay: 0ms">
               <span class="status-dot" aria-hidden="true"></span>
@@ -122,49 +161,22 @@
             </div>
           </div>
 
-          <!-- Creative Developer Visual / Profile Card -->
-          <div class="hero-visual reveal-hero" style="--delay: 220ms">
-            <div class="profile-card">
-              <div class="profile-card-header">
-                <div class="window-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="file-name">kanhaiya.config.js</span>
-              </div>
-
-              <div class="profile-card-body">
-                <div class="avatar-row">
-                  <div class="monogram-avatar" aria-hidden="true">
-                    <span>K</span>
-                  </div>
-                  <div class="avatar-meta">
-                    <span class="avatar-name">Kanhaiya</span>
-                    <span class="avatar-role">Web Developer</span>
-                  </div>
-                  <span class="avatar-tag">2026</span>
-                </div>
-
-                <pre
-                  class="code-snippet"
-                  aria-label="Developer profile summary"
-                ><code><span class="c-muted">const</span> <span class="c-ink">developer</span> = {
-  <span class="c-key">focus</span>: <span class="c-str">"Frontend UI &amp; UX"</span>,
-  <span class="c-key">learning</span>: [<span class="c-str">"PHP"</span>, <span class="c-str">"MySQL"</span>],
-  <span class="c-key">craft</span>: <span class="c-str">"Clean &amp; Responsive"</span>,
-  <span class="c-key">openToWork</span>: <span class="c-bool">true</span>
-};</code></pre>
-
-                <div class="profile-card-footer">
-                  <div class="mini-stat">
-                    <span class="mini-stat-label">Core Stack</span>
-                    <span class="mini-stat-value">HTML · CSS · JS</span>
-                  </div>
-                  <div class="mini-stat">
-                    <span class="mini-stat-label">Design</span>
-                    <span class="mini-stat-value">CorelDRAW · PS</span>
-                  </div>
-                </div>
-              </div>
+          <!-- Right: Profile Photo -->
+          <div class="hero-photo-wrap reveal-hero" style="--delay: 180ms">
+            <div class="hero-photo-frame">
+              <picture>
+                <source srcset="assets/profile.webp" type="image/webp" />
+                <img
+                  src="assets/profile.jpg"
+                  alt="Kanhaiya — Frontend Developer"
+                  width="420"
+                  height="480"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="hero-photo"
+                  onerror="this.closest('.hero-photo-frame').classList.add('is-placeholder'); this.style.display='none';"
+                />
+              </picture>
             </div>
           </div>
         </div>
@@ -343,11 +355,17 @@
             </div>
           </div>
 
-          <div class="projects-grid">
-            <!-- Project 1: Netflix Clone -->
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Project 1: Salon Website -->
             <article class="project-card reveal-up" data-category="frontend">
               <div class="project-image-wrap">
-                <img src="assets/salon-website-image.jpg" alt="">
+                <img
+                  src="assets/salon-website-image.webp"
+                  alt="Salon Website — responsive booking landing page with service cards"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
               </div>
               <div class="project-body">
                 <div class="project-top">
@@ -390,7 +408,7 @@
                     </svg>
                   </a>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/kanhaiyaCodrr/salon"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-secondary"
@@ -404,7 +422,13 @@
             <!-- Project 2: TextFast -->
             <article class="project-card reveal-up" data-category="ui">
               <div class="project-image-wrap">
-               <img src="assets/textfast-website-image.jpg" alt="">
+                <img
+                  src="assets/textfast-website-image.webp"
+                  alt="TextFast — WebRTC peer-to-peer text sharing utility with QR code"
+                  width="1920"
+                  height="1280"
+                  loading="lazy"
+                />
               </div>
               <div class="project-body">
                 <div class="project-top">
@@ -448,7 +472,7 @@
                     </svg>
                   </a>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/kanhaiyaCodrr/text-transfer"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-secondary"
@@ -459,10 +483,16 @@
               </div>
             </article>
 
-            <!-- Project 3: Restaurant Website -->
+            <!-- Project 3: Hotel Website -->
             <article class="project-card reveal-up" data-category="frontend">
               <div class="project-image-wrap">
-              <img src="assets/hotel-website-image.jpg" alt="">
+                <img
+                  src="assets/hotel-website-image.webp"
+                  alt="Hotel Website — luxury room booking interface with reservation modal"
+                  width="2880"
+                  height="1436"
+                  loading="lazy"
+                />
               </div>
               <div class="project-body">
                 <div class="project-top">
@@ -507,7 +537,7 @@
                     </svg>
                   </a>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/kanhaiyaCodrr/hotel"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-secondary"
@@ -518,14 +548,20 @@
               </div>
             </article>
 
-            <!-- Project 4: Personal Projects -->
+            <!-- Project 4: Meetflow -->
             <article class="project-card reveal-up" data-category="ui">
               <div class="project-image-wrap">
-                <img src="assets/ourtell-website-image.jpg" alt="">
+                <img
+                  src="assets/ourtell-website-image.webp"
+                  alt="Meetflow — full-stack WebRTC video meeting platform"
+                  width="2816"
+                  height="1584"
+                  loading="lazy"
+                />
               </div>
               <div class="project-body">
                 <div class="project-top">
-                  <h3 class="project-title">Meetflow Projects</h3>
+                  <h3 class="project-title">Meetflow — Video Meeting App</h3>
                   <span class="project-year">Ongoing</span>
                 </div>
                 <p class="project-desc">
@@ -566,7 +602,7 @@
                     </svg>
                   </a>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/kanhaiyaCodrr/meetflow"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-secondary"
@@ -577,6 +613,36 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- More Projects Section (Paginated) -->
+      <section class="more-projects section" id="more-projects">
+        <div class="container">
+          <div class="section-header-row reveal-up">
+            <div class="section-header">
+              <span class="section-label">More Projects</span>
+              <h2 class="section-title">Archive &amp; experiments.</h2>
+              <p class="section-desc">
+                Additional frontend builds, UI components, and practice apps.
+              </p>
+            </div>
+            <p
+              class="projects-counter"
+              id="moreProjectsCounter"
+              aria-live="polite"
+            >
+              Showing 1–4 of 12 projects
+            </p>
+          </div>
+
+          <div class="projects-grid" id="moreProjectsGrid"></div>
+
+          <nav
+            class="projects-pagination"
+            id="moreProjectsPagination"
+            aria-label="More projects pagination"
+          ></nav>
         </div>
       </section>
 
@@ -625,9 +691,9 @@
               <div class="timeline-content">
                 <h3 class="timeline-title">Real-World Practice Projects</h3>
                 <p class="timeline-desc">
-                  Designed and built projects like Netflix Clone, TextFast, and
-                  a Restaurant Website—focusing on clean component structure,
-                  speed, and mobile usability.
+                  Designed and built projects like Salon Website, TextFast,
+                  Hotel Website, and Meetflow—focusing on clean component
+                  structure, speed, and mobile usability.
                 </p>
               </div>
             </div>
@@ -715,7 +781,7 @@
 
             <div class="social-links">
               <a
-                href="https://github.com"
+                href="https://github.com/kanhaiyaCodrr"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-link"
@@ -776,7 +842,15 @@
             </div>
           </div>
 
-          <form class="contact-form reveal-up" id="contactForm" novalidate>
+          <form
+            class="contact-form reveal-up"
+            id="contactForm"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="contact" />
             <div class="form-group">
               <label for="name">Name</label>
               <input
