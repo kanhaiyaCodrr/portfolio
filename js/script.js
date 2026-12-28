@@ -1,6 +1,6 @@
-/* ==========================================================================
-   Kanhaiya Portfolio — Interactive Scripts
-   ========================================================================== */
+
+  //  Kanhaiya Portfolio — Interactive Scripts
+   
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
